@@ -56,56 +56,66 @@ static char smmGradeName[MAX_GRADE][MAX_CHARNAME] = {
 };
 
 
-#if 0
-static char board_name[MAX_NODE][MAX_CHARNAME];
-static int board_type[MAX_NODE];
-static int board_credit[MAX_NODE];
-static int board_energy[MAX_NODE];
-#endif
-struct smm0bj_node {
+typedef struct smm0bj_node {
     char name[MAX_CHARNAME];
     int type;
     int credit;
     int energy;
-} smm0bj_node_t;
+    int grade;
+} smm0bj_nodeGrade_t;
 
+#if 0
 smm0bj_node_t smm0bj_boardNode[MAX_NODE];
+#endif
 
 static int board_nr=0;
 
 
 //object generation
-void smmObj_genNode(char* name, int type, int credit, int energy)
+void8 smmObj_genNodeGrade0bj(char* name, int type, int credit, int energy)
 {
-    strcpy(&smm0bj_boardNode[board_nr].name[0], name);
-    smm0bj_boardNode[board_nr].type = type;
-    smm0bj_boardNode[board_nr].credit = credit;
-    smm0bj_boardNode[board_nr].energy = energy;
+    smm0bj_nodeGrade_t* ptr = malloc(sizeof(smm0bj_nodeGrade_t));
 
-    board_nr++;
+    strcpy(&ptr->name[0], name);
+    ptr->type = type;
+    ptr->credit = credit;
+    ptr->energy = energy;
+    ptr->grade = grade;
+
+    return ptr;
 }
 
 
 
 //member retrieving
-char* smmObj_getBoardName(int idx)
+char* smmObj_getNodeGradeName(void *ptr)
 {
-    return &smm0bj_boardNode[idx].name[0];
+    smm0bj_nodeGrade_t* oPtr = (smm0bj_nodeGrade_t*)ptr;
+    return &oPtr->name[0];
 }
 
-int smmObj_getBoardType(int idx)
+int smmObj_getNodeGradeType(void *ptr)
 {
-    return smm0bj_boardNode[idx].type;
+    smm0bj_nodeGrade_t* oPtr = (smm0bj_nodeGrade_t*)ptr;
+    return oPtr->type;
 }
 
-int smmObj_getBoardCredit(int idx)
+int smmObj_getNodeGradeCredit(void *ptr)
 {
-    return smm0bj_boardNode[idx].credit;
+    smm0bj_nodeGrade_t* oPtr = (smm0bj_nodeGrade_t*)ptr;
+    return oPtr->credit;
 }
 
-int smmObj_getBoardEnergy(int idx)
+int smmObj_getNodeGradeEnergy(void *ptr)
 {
-    return smm0bj_boardNode[idx].energy;
+    smm0bj_nodeGrade_t* oPtr = (smm0bj_nodeGrade_t*)ptr;
+    return oPtr->energy;
+}
+
+int smmObj_getBoardGrade(void *ptr)
+{
+    smm0bj_nodeGrade_t* oPtr = ptr;
+    return oPtr->grade;
 }
 
 //element to string

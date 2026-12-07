@@ -115,9 +115,16 @@ void actionNode(int player)
     switch(type)
     {
         //case lecture
-
-        default:
+        case SMMNODE_TYPE_LECTURE:
+        {
+            void* nodePtr;
+            //store the parameter set
+            nodePtr = smmObj_genNodeGrade0bj(name, type, credit, energy, grade);
+            smmdb_addTail(LISTNO_OFFSET_GRADE+player, nodePtr);
+        }
         
+        default:
+
             break;
     }
 }
@@ -152,8 +159,10 @@ int main(int argc, const char * argv[]) {
     printf("Reading board component......\n");
     while (4 == fscanf(fp, "%s %i %i %i", name, &type, &credit, &energy)) //read a node parameter set
     {
+        void* nodePtr;
         //store the parameter set
-        smmObj_genNode(name, type, credit, energy);
+        nodePtr = smmObj_genNodeGrade0bj(name, type, credit, energy, 0);
+        smmdb_addTail(LISTNO_NODE, nodePtr);
     }
     fclose(fp);
     printf("Total number of board nodes : %i\n", board_nr);
@@ -219,11 +228,11 @@ int main(int argc, const char * argv[]) {
         //4-2. die rolling (if not in experiment)
         die_result = rolldie();
 
-        printf("node %i : %s, %i, %i, %i\n",
-            smmObj_getBoardName(pos)
-            smmObj_getBoardType(pos)
-            smmObj_getBoardCredit(pos)
-            smmObj_getBoardEnergy(pos));
+        printf("node %i : %s, %i, %i, %i\n", pos,
+            smmObj_getNodeGradeName(smmdb_getData(LISTNO_NODE, pos))
+            smmObj_getNodeGradeType(smmdb_getData(LISTNO_NODE, pos))
+            smmObj_getNodeGradeCredit(smmdb_getData(LISTNO_NODE, pos))
+            smmObj_getNodeGradeEnergy(smmdb_getData(LISTNO_NODE, pos)));
 
         //4-3. go forward
         goForward();
